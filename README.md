@@ -1,125 +1,86 @@
- NeuroSense-Strip-PCB
+# NeuroSense-Strip-PCB
 
-> What happens when you try to pack calm, low-noise, meeting-ready nervous-system hardware into a 350 mm strip of copper and fiberglass?
+> **What happens when you try to pack calm, low-noise, meeting-ready nervous-system hardware into a 350 mm strip of copper and fiberglass?**
 
-Welcome to the hardware documentation repository for NeuroSense-Strip-PCB, submitted for Hack Club PHANTOM. This repository focuses on the earlier long-strip PCB phase—its schematic reasoning, layout trade-offs, failure modes, routing discipline, and the engineering lessons learned during our Lapse-tracked design sessions.
+Welcome to the hardware documentation repository for **NeuroSense-Strip-PCB**—the long-strip PCB design phase of **NeuroSense**, a slim wearable neckband built to deliver targeted neck vibration therapy, sound and frequency therapy, and real-time in-ear AI audio guidance over Bluetooth Low Energy (BLE).
 
-To protect proprietary engineering work after earlier public-repo and review hiccups, raw manufacturing files stay offline. What you see here is the full architectural story, design rationale, verification structure, and sanitized release media.
+Most wearable projects hide their messy early revisions. This repo documents the *actual* engineering journey: how we tried to squeeze multi-domain electronics into an **11.9 mm × 350 mm** continuous C-shaped form factor, what broke along the way, how we kept noisy actuation away from sensitive audio and sensor paths, and why those exact constraints reshaped the next generation of the hardware.
 
----
-
-Table of Contents
-1. The Origin Story & Why a Strip?#the-origin-story--why-a-strip
-2. What NeuroSense Does (and Does Not Claim)#what-neurosense-does-and-does-not-claim
-3. The 350 mm Physics Problem(#the-350-mm-physics-problem)
-4. Layout & Routing War Room(#layout--routing-war-room)
-5. Power, Noise & Isolation Strategy(#power-noise--isolation-strategy)
-6. Thermal, Mechanical & Assembly Reality(#thermal-mechanical--assembly-reality)
-7. Lessons Learned & The Hardware Pivot(#lessons-learned--the-hardware-pivot)
-8. IP Protection & Redaction Policy(#ip-protection--redaction-policy)
-9. Repository Structure & GitHub Release Demo(#repository-structure--github-release-demo)
-10.Reviewer Checklist & Open Engineering Questions(#reviewer-checklist--open-engineering-questions)
+> **IP & Sanitation Notice:** To protect proprietary hardware design, raw EasyEDA source files, Gerbers, pick-and-place files, and unredacted PDFs are intentionally excluded from both Git and GitHub Releases. Public verification is provided through the redacted PNG views in `media/`, the technical docs below, and the compressed walkthrough video on the Release page.
 
 ---
 
-The Origin Story & Why a Strip?
-Most wearables force a compromise that feels obvious the second you sit down with other people:
-- Big round pucks that advertise tech prototype from across the room.
-- Bulky neck-hangers that bounce when you turn your head.
-- Rigid boxes that dig into collarbones or snag on collars.
+## Live Release & Walkthrough
+Want to inspect the phase without cloning anything? Start with the published GitHub Release:
 
-NeuroSense began with a much more stubborn question: can stress-relief hardware follow a quiet contour around the neck instead of acting like a brick?
-
-In this earlier revision, the hardware exploration centered on a **continuous long-strip PCB** (~350 mm envelope). Rather than treating layout as an afterthought, the strip form factor itself became the central design constraint—testing how far clean circuit organization could stretch before geometry fought back.
+* **Release:** [`v0.1.0-strip-pcb-demo`](https://github.com/thenextinnovator/NeuroSense-Strip-PCB/releases/tag/v0.1.0-strip-pcb-demo)
+* **Offline Bundle:** `neurosense-strip-pcb-demo-v0.1.0.zip` (`DEMO_GUIDE.md` + redacted PCB/schematic PNG views)
+* **Video Walkthrough:** `PCB_Routing_demowalkaround_compressed.mp4` (attached directly to the Release)
+* **Deep-Dive Docs:** [Architecture](docs/architecture.md) · [Demo Guide](DEMO_GUIDE.md) · [Changelog](CHANGELOG.md)
 
 ---
 
-What NeuroSense Does (and Does Not Claim)
-Let's keep the boundaries crystal clear for reviewers and collaborators:
+## Redacted Board & Schematic Views
 
- Intended Capabilities
-- Localized neck vibration therapy: Targeted actuator drive pathways aimed at helping users unwind physical tension.
-- Sound and frequency therapy: Audio/frequency guidance designed to pair with a companion experience.
-- Companion BLE handoff: Offloading heavier API/AI logic to a mobile app over BLE rather than forcing everything onto constrained board firmware.
+### Central Strip Section
+![Central PCB view](media/Central_PCB_view.png)
 
- Explicit Non-Claims
-- No EEG monitoring: This project does not perform electroencephalography (EEG) or brainwave reading.
-- No medical/clinical diagnosis: Nothing in this repository is a medical device claim, prescription substitute, or clinical trial result.
-- No app binary bundled here: This submission is strictly hardware-focused.
+### Left-Side Layout
+![Left side PCB view](media/Leftside_PCB_View.png)
 
----
+### Right-Side Layout
+![Right side PCB view](media/Rightside_PCB_view.png)
 
- The 350 mm Physics Problem
-On a compact square board, you can usually get away with forgiving copper pours and short interconnects. Stretch that board into a long strip and every assumption gets audited:
-
-- Aspect-ratio distortion: Length dominates width, turning minor placement choices into multi-centimeter routing detours.
-- Edge proximity: Traces sit closer to board edges, raising sensitivity to mechanical chipping, handling wear, and clearance rules.
-- Distributed stress: A single bend or twist doesn't stay local—it travels down the strip and concentrates at transitions.
+### Sanitized Schematic Overview
+![Schematic view](media/Schematic_view.png)
 
 ---
 
- Layout & Routing War Room
-During the Lapse-tracked schematic and routing sessions, the main engineering battle was keeping signal intent intact across a long span:
+## Why This Project Exists
+Stress-relief wearables usually fail in one of two ways: either they look like clunky medical straps you'd never wear in a meeting, or they shrink down so much that the electronics become a noise and reliability nightmare.
 
- 1. Return-Path Discipline
-Current always wants to come home. When a ground plane is stretched thin:
-- High-activity switching loops must stay tight to their local decoupling so return currents don't wander through quiet zones.
-- Splits in reference planes are treated with extreme caution so high-edge signals aren't forced into wide, noisy loops.
+The goal for **NeuroSense** was a slim, continuous C-shaped neckband wrapped in flexible TPU that could:
+1. Deliver targeted vibration cues to specific neck regions for stress relief.
+2. Pair sound/frequency therapy with live, conversational AI guidance straight to the user's ear.
+3. Stay unobtrusive enough (~11.9 mm wide) to wear comfortably all day.
 
- 2. Zone Partitioning
-Even on a single conceptual strip, functional zones need clear mental and physical separation:
-- Power & drive zone: Higher current swings, transient spikes, and actuator paths.
-- Control & wireless zone: Logic rails and RF/BLE keep-out awareness.
-- Sensory output zone: Pathways dedicated to vibration and sound delivery.
-
- 3. Routing Hygiene Over Clever Tricks
-Long strips punish over-clever "spaghetti" shortcuts. Prioritizing readable corridors, consistent spacing, and predictable fan-out saves hours during DRC and review.
+*(Note: NeuroSense does **not** perform EEG brainwave monitoring or make medical-grade claims.)*
 
 ---
 
-Power, Noise & Isolation Strategy
-Hardware fails quietly when power rails aren't respected:
+## Architecture & Tech Stack
+This strip-PCB phase explored packing the following subsystems across a long, narrow board:
 
-| Concern | Risk in a Strip Layout | Engineering Countermeasure |
-| :--- | :--- | :--- |
-| Rail droop / brownouts | Actuator bursts dip supply voltage and reset logic | Local bulk + high-frequency decoupling near loads |
-| Acoustic / electrical hum | Drive transients couple into audio/sense paths | Physical spacing, rail filtering, separated grounds |
-| RF detuning | Nearby metal/pours or enclosures degrade link margin | Respect keep-out zones and test in realistic states |
-
----
-
- Thermal, Mechanical & Assembly Reality
-A schematic can look spotless on a monitor and still fail on a workbench:
-
-- Solder-joint fatigue: Long spans amplify leverage on connectors and transitions during handling.
-- Height conflicts: Mixing tall components with slim clearances creates shadow zones during inspection and assembly.
-- Serviceability: If you can't probe a test point without risking a short, debugging slows to a crawl.
+* **Form Factor:** ~350 mm length × ~11.9 mm width target inside a C-shaped TPU enclosure
+* **Compute & Control:** ESP32-S3-PICO-1 and STM32F411CEU6 coprocessor exploration
+* **Audio Subsystem:** INMP441 digital MEMS microphone path (`INMP441ACEZ-R7`)
+* **Actuation & Therapy:** Neck vibration driver paths and sound/frequency routing
+* **Power & Rails:** Separated power distribution to isolate actuation/audio spikes from sensitive low-level lines
+* **Companion App Link:** Bluetooth Low Energy (BLE) connection to the NeuroSense Flutter mobile app, which relays queries to the Gemini API for in-ear AI audio guidance
+* **Documentation Stack:** Markdown (`README.md`, `docs/architecture.md`, `DEMO_GUIDE.md`, `CHANGELOG.md`)
 
 ---
 
- Lessons Learned & The Hardware Pivot
-One of the best outcomes of building this strip revision was **learning what not to force**:
+## What Broke & What We Learned
+Stretching a PCB out to **350 mm** while keeping it **11.9 mm wide** sounds clean in CAD—until you actually route it:
 
-1. Form factor dictates yield: Extreme strip geometry makes manufacturing and inspection harder than necessary.
-2. Modular thinking wins early: Separating core electronics logic from wearable attachment trade-offs keeps iteration fast.
-3. Proof needs to match the medium: Hardware design sessions belong with hardware documentation, sanitized visuals, and clear release bundles—not mismatched software artifacts.
-
----
-
- IP Protection & Redaction Policy
-Following earlier lessons around public repositories and accidental leaks:
-
-- Strictly excluded from this repo: Raw EasyEDA project files, Gerber archives, drill/pick-and-place files, unredacted schematic/PCB PDFs, and internal supplier/pricing sheets.
-- Included for review: Narrative architecture notes, `docs/architecture.md`, `CHANGELOG.md`, `DEMO_GUIDE.md`, and redacted visual assets in `media/` and the GitHub Release archive.
+* **Routing Bottlenecks:** With almost no vertical room to spare, running power, digital audio, and control lines past each other without creating crosstalk or awkward bottlenecks became a constant puzzle.
+* **Power Integrity Over Distance:** Long, thin rails mean higher resistance and bigger headaches when vibration motors or audio loads switch on.
+* **Mechanical Stress:** A long strip sitting inside a curved TPU band experiences bending stress that compact square boards don't have to worry about.
+* **The Big Pivot:** Fighting bare-IC assembly and long-strip routing constraints is exactly what pushed the later evolution of NeuroSense away from a single ultra-long strip and toward a standard, affordable rigid PCB with modular components inside a detachable clip-on housing.
 
 ---
 
-Repository Structure & GitHub Release Demo
-text
+## Repository Structure
+```text
 NeuroSense-Strip-PCB/
-├── README.md              # Full narrative, trade-offs, IP policy, and checklist
-├── DEMO_GUIDE.md          # Instructions for inspecting the zipped release bundle
-├── CHANGELOG.md           # Revision milestones tied to the strip PCB phase
 ├── docs/
-│   └── architecture.md    # Sanitized subsystem & isolation notes
-└── media/                 # Redacted renders, routing views, and walkthrough assets
+│   └── architecture.md        # Rail strategy, subsystem boundaries & design trade-offs
+├── media/
+│   ├── Central_PCB_view.png   # Redacted central routing view
+│   ├── Leftside_PCB_View.png  # Redacted left-side routing view
+│   ├── Rightside_PCB_view.png # Redacted right-side routing view
+│   └── Schematic_view.png     # Redacted schematic snapshot
+├── CHANGELOG.md               # Revision history for the strip-PCB phase
+├── DEMO_GUIDE.md              # Step-by-step guide to the Release bundle & video
+└── README.md                  # You are here
