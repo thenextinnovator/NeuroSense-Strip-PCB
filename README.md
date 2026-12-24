@@ -84,3 +84,6 @@ NeuroSense-Strip-PCB/
 ├── CHANGELOG.md               # Revision history for the strip-PCB phase
 ├── DEMO_GUIDE.md              # Step-by-step guide to the Release bundle & video
 └── README.md                  # You are here
+
+## AI Disclosure
+I handled the PCB layout, routing decisions, mechanical constraints, and debugging personally. AI was used to help organize the Markdown documentation structure, tighten the wording, and format the README and release notes for clarity.
