@@ -1,8 +1,7 @@
 # NeuroSense-Strip-PCB
+This repo has the hardware files and notes for the 350 mm strip-PCB revision of NeuroSense.
 
-> **What happens when you try to pack calm, low-noise, meeting-ready nervous-system hardware into a 350 mm strip of copper and fiberglass?**
-
-Welcome to the hardware documentation repository for **NeuroSense-Strip-PCB**—the long-strip PCB design phase of **NeuroSense**, a slim wearable neckband built to deliver targeted neck vibration therapy, sound and frequency therapy, and real-time in-ear AI audio guidance over Bluetooth Low Energy (BLE).
+I tried fitting the electronics for the neckband into an 11.9 mm x 350 mm C-shaped strip so it stays slim around the neck. Most of the layout work was keeping the vibration motor and audio paths away from the sensor lines on a long, narrow board.
 
 Most wearable projects hide their messy early revisions. This repo documents the *actual* engineering journey: how we tried to squeeze multi-domain electronics into an 11.9 mm × 350 mm continuous C-shaped form factor, what broke along the way, how we kept noisy actuation away from sensitive audio and sensor paths, and why those exact constraints reshaped the next generation of the hardware.
 
