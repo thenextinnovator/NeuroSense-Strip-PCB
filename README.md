@@ -4,15 +4,15 @@
 
 Welcome to the hardware documentation repository for **NeuroSense-Strip-PCB**—the long-strip PCB design phase of **NeuroSense**, a slim wearable neckband built to deliver targeted neck vibration therapy, sound and frequency therapy, and real-time in-ear AI audio guidance over Bluetooth Low Energy (BLE).
 
-Most wearable projects hide their messy early revisions. This repo documents the *actual* engineering journey: how we tried to squeeze multi-domain electronics into an **11.9 mm × 350 mm** continuous C-shaped form factor, what broke along the way, how we kept noisy actuation away from sensitive audio and sensor paths, and why those exact constraints reshaped the next generation of the hardware.
+Most wearable projects hide their messy early revisions. This repo documents the *actual* engineering journey: how we tried to squeeze multi-domain electronics into an 11.9 mm × 350 mm continuous C-shaped form factor, what broke along the way, how we kept noisy actuation away from sensitive audio and sensor paths, and why those exact constraints reshaped the next generation of the hardware.
 
-> **IP & Sanitation Notice:** To protect proprietary hardware design, raw EasyEDA source files, Gerbers, pick-and-place files, and unredacted PDFs are intentionally excluded from both Git and GitHub Releases. Public verification is provided through the redacted PNG views in `media/`, the technical docs below, and the compressed walkthrough video on the Release page.
-
+MY project is a neckband that can read stress level and relieves stress and anxiety and depression . It can read HRV,ECG,bodytemp,Oxygen,Blood pressure & GSR values
+It has Vibration haptics therapies that we give to the vagus nerve that relieves users stress and it also has audio therapues ,You can also choose the Therapy type 
 ---
 
 ## Live Release & Walkthrough
 Want to inspect the phase without cloning anything? Start with the published GitHub Release:
-
+and 
 * **Release:** [`v0.1.0-strip-pcb-demo`](https://github.com/thenextinnovator/NeuroSense-Strip-PCB/releases/tag/v0.1.0-strip-pcb-demo)
 * **Offline Bundle:** `neurosense-strip-pcb-demo-v0.1.0.zip` (`DEMO_GUIDE.md` + redacted PCB/schematic PNG views)
 * **Video Walkthrough:** `PCB_Routing_demowalkaround_compressed.mp4` (attached directly to the Release)
@@ -84,6 +84,3 @@ NeuroSense-Strip-PCB/
 ├── CHANGELOG.md               # Revision history for the strip-PCB phase
 ├── DEMO_GUIDE.md              # Step-by-step guide to the Release bundle & video
 └── README.md                  # You are here
-
-## AI Disclosure
-I handled the PCB layout, routing decisions, mechanical constraints, and debugging personally. AI was used to help organize the Markdown documentation structure, tighten the wording, and format the README and release notes for clarity.
